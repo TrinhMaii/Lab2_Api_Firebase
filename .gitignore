@@ -1,0 +1,26 @@
+# 1. Các file chứa thông tin nhạy cảm, khóa bí mật (Bắt buộc phải có)
+.env
+firebase-credentials.json
+*.pem
+*.key
+
+# 2. Môi trường ảo Python (Virtual Environment)
+venv/
+env/
+.venv/
+env.bak/
+venv.bak/
+
+# 3. File cache và file tạm của Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+
+# 4. Các file của hệ điều hành sinh ra (không cần thiết)
+.DS_Store
+Thumbs.db
+
+# 5. Cấu hình bảo mật của Streamlit (nếu bạn dùng Streamlit secrets)
+.streamlit/secrets.toml
