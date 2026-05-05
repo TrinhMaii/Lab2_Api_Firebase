@@ -111,7 +111,7 @@ FIREBASE_CREDENTIALS_PATH=path/to/serviceAccountKey.json
 
 ```bash
 cd backend
-uvicorn app.main:app --reload --port 8000
+uvicorn main:app --reload --port 8000
 ```
 
 Server sẽ khởi động tại: `http://localhost:8000`

@@ -1,4 +1,3 @@
-# app/dependencies/auth.py
 from fastapi import HTTPException, Header
 from firebase_admin import auth
 

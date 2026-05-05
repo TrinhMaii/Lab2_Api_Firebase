@@ -1,4 +1,3 @@
-# app/routers/auth.py
 from fastapi import APIRouter, Depends
 from app.dependencies.auth import verify_token
 

@@ -30,7 +30,6 @@ def get_notes(user=Depends(verify_token)):
             data['id'] = doc.id
             raw_notes.append(data)
         
-        # SỬA LỖI: Chuyển về timestamp (float) để so sánh an toàn, không bị lệch múi giờ[cite: 10]
         raw_notes.sort(key=lambda x: x.get('created_at').timestamp() if x.get('created_at') else 0, reverse=True)
         raw_notes.sort(key=lambda x: (not x.get('is_pinned', False), -(x.get('created_at').timestamp() if x.get('created_at') else 0)))
         
@@ -45,12 +44,12 @@ def get_notes(user=Depends(verify_token)):
                 "content": note.get("content"),
                 "color": note.get("color", "#FFFFFF"),
                 "sticker": note.get("sticker", "📌"),
-                "is_pinned": note.get("is_pinned", False),  # ✅ Fix: trả về trạng thái ghim
+                "is_pinned": note.get("is_pinned", False), 
                 "created_at": time_str
             })
         return {"notes": processed_notes}
     except Exception as e:
-        # Trả về lỗi chi tiết để debug nếu có biến cố[cite: 10]
+        # Trả về lỗi chi tiết để debug nếu có biến cố
         raise HTTPException(status_code=500, detail=str(e))
 
 @router.put("/{note_id}")
@@ -71,7 +70,7 @@ def delete_note(note_id: str, user=Depends(verify_token)):
     note_ref.delete()
     return {"message": "Đã xóa"}
 
-@router.patch("/{note_id}/pin") # Endpoint mới để ghim/bỏ ghim[cite: 5]
+@router.patch("/{note_id}/pin") # Endpoint mới để ghim/bỏ ghim
 def toggle_pin(note_id: str, user=Depends(verify_token)):
     note_ref = db.collection("notes").document(note_id)
     doc = note_ref.get()

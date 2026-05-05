@@ -5,7 +5,7 @@ from typing import Optional
 class NoteSchema(BaseModel):
     content: str
     color: Optional[str] = "#FFFFFF"
-    sticker: Optional[str] = "📌"   # ← Thêm trường sticker
+    sticker: Optional[str] = "📌" 
     is_pinned: Optional[bool] = False
 
 class Note(BaseModel):

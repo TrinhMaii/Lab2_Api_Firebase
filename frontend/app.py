@@ -9,11 +9,9 @@ if "user" not in st.session_state:
     st.session_state.user = None
 if "show_signup" not in st.session_state:
     st.session_state.show_signup = False
-# FIX BUG ĐĂNG NHẬP: Dùng staging variable để tránh double-render
 if "_login_result" not in st.session_state:
     st.session_state._login_result = None
 
-# Nếu có kết quả login từ lần render trước → apply ngay đầu render này
 if st.session_state._login_result is not None:
     st.session_state.user = st.session_state._login_result
     st.session_state._login_result = None
@@ -305,7 +303,6 @@ if st.session_state.user:
                 content = st.text_area("Hôm nay có gì mới? 🌸", height=100)
                 color = st.color_picker("Màu giấy", "#FFD1DC")
 
-                # Sticker picker
                 st.markdown("**Chọn sticker:**")
                 sticker_names = list(STICKERS.keys())
                 # Chia thành 3 cột để chọn
@@ -348,7 +345,6 @@ if st.session_state.user:
                     sticker = note.get("sticker", "📌")
                     is_pinned = note.get("is_pinned", False)
 
-                    # Thêm góc nghiêng ngẫu nhiên nhẹ dựa trên idx
                     rotations = [-2.5, 1.2, -1.8, 2.0, -0.8, 1.5]
                     rotate = rotations[idx % len(rotations)]
 
@@ -437,7 +433,7 @@ else:
     with center_col:
         st.markdown('<div class="pet-guardian">🐱</div>', unsafe_allow_html=True)
         st.markdown('<h2 class="login-header">Your Online Note Board 🐾</h2>', unsafe_allow_html=True)
-        st.markdown('<p class="subtitle">Nơi lưu giữ những khoảnh khắc dễ thương ✨</p>', unsafe_allow_html=True)
+        st.markdown('<p class="subtitle">Nơi lưu giữ khoảnh khắc ✨</p>', unsafe_allow_html=True)
 
         if st.session_state.show_signup:
             with st.form("signup_form"):
@@ -457,20 +453,18 @@ else:
                 st.rerun()
         else:
             with st.form("login_form"):
-                st.markdown("### 🔑 Đăng nhập")
+                st.markdown("### Đăng nhập")
                 email = st.text_input("Email", placeholder="mai@example.com")
                 password = st.text_input("Mật khẩu", type="password", placeholder="••••••••")
                 submitted = st.form_submit_button("🐾 Vào Bảng Ghim", use_container_width=True)
 
-            # FIX: Xử lý login NGOÀI form để tránh double-render
             if submitted:
                 try:
                     result = login(email, password)
-                    # Set vào staging variable, rerun sẽ apply ở đầu script
                     st.session_state._login_result = result
                     st.rerun()
                 except Exception:
-                    st.error("❌ Email hoặc mật khẩu không đúng!")
+                    st.error("Email hoặc mật khẩu không đúng!")
 
             if st.button("Chưa có tài khoản? Đăng ký ngay 🌸", use_container_width=True):
                 st.session_state.show_signup = True

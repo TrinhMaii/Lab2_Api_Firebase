@@ -1,4 +1,3 @@
-# app/core/firebase_config.py
 import os
 import firebase_admin
 from firebase_admin import credentials, firestore
