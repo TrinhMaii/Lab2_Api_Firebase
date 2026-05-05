@@ -99,8 +99,6 @@ FIREBASE_CREDENTIALS_PATH=path/to/serviceAccountKey.json
 - `FIREBASE_API_KEY`: lấy từ Firebase Console → Project Settings → General → Web API Key
 - `FIREBASE_CREDENTIALS_PATH`: đường dẫn đến file JSON tải về từ Firebase Console → Project Settings → Service Accounts → Generate new private key
 
-> ⚠️ Không commit file `.env` và `serviceAccountKey.json` lên GitHub.
-
 ---
 
 ## Chạy chương trình
@@ -274,4 +272,4 @@ curl -X PATCH http://127.0.0.1:8000/notes/abc123/pin \
 
 ## Video Demo
 
-> Link video: 
+> Link video: https://drive.google.com/file/d/138FWk2taEPqZXy_8ZQdjkBRjDPP6dQ4H/view?usp=sharing
